@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 
 import parsed_mail_api from './parsed_mail_api';
+import mail_ai_processing_api from './mail_ai_processing_api';
 import mails_crud from './mails_crud';
 import new_address from './new_address';
 import auto_reply from './auto_reply'
@@ -18,6 +19,7 @@ api.post('/api/auto_reply', auto_reply.saveAutoReply)
 api.get('/api/webhook/settings', webhook_settings.getWebhookSettings)
 api.post('/api/webhook/settings', webhook_settings.saveWebhookSettings)
 api.post('/api/webhook/test', webhook_settings.testWebhookSettings)
+api.post('/api/webhook/check_filter', webhook_settings.checkWebhookFilter)
 
 // attachment (S3)
 api.get('/api/attachment/list', s3_attachment.list)
@@ -29,6 +31,9 @@ api.post('/api/attachment/get_url', s3_attachment.getSignedGetUrl)
 api.get('/api/mails', mails_crud.listMails)
 api.get('/api/mail/:mail_id', mails_crud.getMail)
 api.delete('/api/mails/:id', mails_crud.deleteMail)
+api.patch('/api/mails/:id/read', mails_crud.updateMailReadStatus)
+api.post('/api/mails/:mail_id/summarize', mail_ai_processing_api.limitBody, mail_ai_processing_api.summarize)
+api.post('/api/mails/:mail_id/translate', mail_ai_processing_api.limitBody, mail_ai_processing_api.translate)
 
 // parsed mail (server-side parsed subject/text/html/attachments)
 api.get('/api/parsed_mails', parsed_mail_api.listParsedMails)

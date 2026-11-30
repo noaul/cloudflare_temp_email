@@ -1,5 +1,42 @@
 export const MESSAGE_REGISTRY = {
+  "components.FilterEditor": {
+    "hint": { "zh": "未设置条件时全部通过", "en": "No conditions: match everything" },
+    "visual": { "zh": "可视化", "en": "Visual" },
+    "invalid": { "zh": "规则无效，请检查结构、操作符、选项和正则；最多 8 层、100 个节点", "en": "Invalid rule: check structure, operators, options and regex. Maximum 8 levels and 100 nodes." },
+    "and": { "zh": "与：全部满足", "en": "AND: all match" },
+    "or": { "zh": "或：任一满足", "en": "OR: any match" },
+    "not": { "zh": "非：取反", "en": "NOT: negate" },
+    "logic": { "zh": "规则类型", "en": "Rule type" },
+    "condition": { "zh": "匹配条件", "en": "Condition" },
+    "remove": { "zh": "移除", "en": "Remove" },
+    "field": { "zh": "字段", "en": "Field" },
+    "operator": { "zh": "操作符", "en": "Operator" },
+    "value": { "zh": "匹配值", "en": "Value" },
+  },
   "components.WebhookComponent": {
+    "filter": { "zh": "过滤条件", "en": "Filter" },
+    "filterHelp": { "zh": "可输入 header.List-ID 等字段。文本默认忽略大小写；正则使用 JavaScript 语法，flags 可选 i、m、s。", "en": "Custom headers: e.g. header.List-ID. Text ignores case by default; regex uses JavaScript syntax with optional i, m, s flags." },
+    "filter_from": { "zh": "发件人", "en": "Sender" },
+    "filter_to": { "zh": "实际收件邮箱", "en": "Delivery address" },
+    "filter_subject": { "zh": "主题", "en": "Subject" },
+    "filter_text": { "zh": "纯文本正文", "en": "Plain text" },
+    "filter_html": { "zh": "HTML 正文", "en": "HTML body" },
+    "filter_equals": { "zh": "等于", "en": "Equals" },
+    "filter_contains": { "zh": "包含", "en": "Contains" },
+    "filter_startsWith": { "zh": "开头匹配", "en": "Starts with" },
+    "filter_endsWith": { "zh": "结尾匹配", "en": "Ends with" },
+    "filter_regex": { "zh": "正则匹配", "en": "Regular expression" },
+    "filter_caseSensitive": { "zh": "区分大小写", "en": "Case sensitive" },
+    "filter_flags": { "zh": "正则标志", "en": "Regex flags" },
+    "filterSkipped": { "zh": "条件不匹配，未发送 Webhook", "en": "Conditions did not match; webhook not sent" },
+    "filterMatched": { "zh": "条件匹配（仅检查，未发送）", "en": "Conditions match (check only; not sent)" },
+    "checkFilter": { "zh": "仅检查规则", "en": "Check only" },
+    "filterCheckTip": { "zh": "仅检查是否匹配，不发送 Webhook。“测试”按原配置真实发送，不检查过滤条件。", "en": "Checks matching only; no webhook is sent. Test sends using the existing settings without applying filters." },
+    "randomMail": { "en": "Random email", "zh": "随机邮件" },
+    "specifiedMail": { "en": "Specify ID", "zh": "指定 ID" },
+    "mailId": { "en": "Email ID", "zh": "邮件 ID" },
+    "invalidMailId": { "en": "Enter a valid positive integer email ID", "zh": "请输入有效的正整数邮件 ID" },
+    "cancel": { "en": "Cancel", "zh": "取消" },
     "enable": {
       "en": "Enable",
       "zh": "启用"
@@ -165,10 +202,34 @@ export const MESSAGE_REGISTRY = {
       "zh": "订阅链接"
     }
   },
+  "components.MailProcessing": {
+    summarize: { zh: '摘要', en: 'Summarize' },
+    translate: { zh: '翻译', en: 'Translate' },
+    summary: { zh: '邮件摘要', en: 'Email summary' },
+    showOriginal: { zh: '查看原文', en: 'Show original' },
+    failed: { zh: '无法处理邮件，请重试。', en: 'Could not process the email. Try again.' },
+  },
   "components.MailContentRenderer": {
+    "from": {
+      "en": "From",
+      "zh": "发件人"
+    },
+    "to": {
+      "en": "To",
+      "zh": "收件人"
+    },
+    "mailDetails": {
+      "en": "Mail details",
+      "zh": "邮件详情"
+    },
+    "moreActions": {
+      "en": "More actions",
+      "zh": "更多操作"
+    },
+    "more": { "en": "More", "zh": "更多" },
     "attachments": {
-      "en": "View Attachments",
-      "zh": "查看附件"
+      "en": "Attachments",
+      "zh": "附件"
     },
     "delete": {
       "en": "Delete",
@@ -189,6 +250,14 @@ export const MESSAGE_REGISTRY = {
     "fullscreen": {
       "en": "Fullscreen",
       "zh": "全屏"
+    },
+    "markAsRead": {
+      "en": "Mark as Read",
+      "zh": "标为已读"
+    },
+    "markAsUnread": {
+      "en": "Mark as Unread",
+      "zh": "标为未读"
     },
     "loadRemoteImages": {
       "en": "Load Images",
@@ -272,9 +341,9 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "components.AddressSelect": {
-    "address": {
-      "en": "Address",
-      "zh": "地址"
+    "selectMailbox": {
+      "en": "Select Mailbox",
+      "zh": "选择邮箱"
     },
     "copied": {
       "en": "Copied",
@@ -285,26 +354,42 @@ export const MESSAGE_REGISTRY = {
       "zh": "复制"
     },
     "localAddresses": {
-      "en": "Local Addresses",
-      "zh": "本地地址"
+      "en": "Local Email Addresses",
+      "zh": "本地邮箱地址"
     },
-    "userAddresses": {
-      "en": "User Addresses",
-      "zh": "用户地址"
+    "linkedMailboxes": {
+      "en": "Linked Mailboxes",
+      "zh": "已绑定邮箱"
     }
   },
   "components.AddressCredentialModal": {
+    "passwordOnlyTip": {
+      "en": "Sign in with the mailbox password to view a session token.",
+      "zh": "请使用邮箱密码登录后查看当前会话 Token。"
+    },
+    "sessionToken": {
+      "en": "Session Token",
+      "zh": "会话 Token"
+    },
+    "expiresAt": {
+      "en": "Expires at",
+      "zh": "到期时间"
+    },
+    "sessionTokenTip": {
+      "en": "This token expires at the time shown above. Sign in again after expiry. Auto-login links and QR codes use the same token and expire with it.",
+      "zh": "此 Token 在上述时间到期，过期后请重新登录。自动登录链接和二维码使用同一个 Token，并在同一时间失效。"
+    },
     "addressCredential": {
       "en": "Address Credential",
       "zh": "地址凭证"
     },
     "addressCredentialLabel": {
-      "en": "Address JWT",
-      "zh": "Address JWT"
+      "en": "Mailbox access credential",
+      "zh": "邮箱访问凭证"
     },
     "addressPassword": {
-      "en": "Address Password",
-      "zh": "地址密码"
+      "en": "Mailbox Password",
+      "zh": "邮箱密码"
     },
     "agentAccess": {
       "en": "AI Agent",
@@ -330,6 +415,14 @@ export const MESSAGE_REGISTRY = {
       "en": "Auto-login link",
       "zh": "自动登录链接"
     },
+    "autoLoginQrCode": {
+      "en": "Scan to open on mobile",
+      "zh": "手机扫码打开"
+    },
+    "autoLoginQrCodeTip": {
+      "en": "Anyone with this QR code can access this mailbox. Do not share it.",
+      "zh": "任何获取此二维码的人都可以访问该邮箱，请勿分享。"
+    },
     "copyFailed": {
       "en": "Copy failed",
       "zh": "复制失败"
@@ -343,8 +436,8 @@ export const MESSAGE_REGISTRY = {
       "zh": "已复制"
     },
     "currentAddress": {
-      "en": "Current address",
-      "zh": "当前邮箱"
+      "en": "Email address",
+      "zh": "邮箱地址"
     },
     "docs": {
       "en": "Docs",
@@ -379,8 +472,8 @@ export const MESSAGE_REGISTRY = {
       "zh": "SMTP / IMAP"
     },
     "smtpImapTip": {
-      "en": "Use these values in mail clients after the administrator configures the SMTP/IMAP proxy. The password can be the Address JWT shown here, or the address password when you have it.",
-      "zh": "管理员配置 SMTP/IMAP 代理后，可在邮件客户端中使用这些信息。密码可使用这里展示的 Address JWT，也可使用你持有的地址密码。"
+      "en": "Use these values in mail clients after the administrator configures the SMTP/IMAP proxy. The password can be the Address JWT shown here, or the mailbox password when you have it.",
+      "zh": "管理员配置 SMTP/IMAP 代理后，可在邮件客户端中使用这些信息。密码可使用这里展示的 Address JWT，也可使用你持有的邮箱密码。"
     },
     "smtpPort": {
       "en": "SMTP port",
@@ -418,8 +511,8 @@ export const MESSAGE_REGISTRY = {
       "en": "About",
       "zh": "关于"
     },
-    "accountSettings": {
-      "en": "Email Settings",
+    "mailboxSettings": {
+      "en": "Mailbox Settings",
       "zh": "邮箱设置"
     },
     "appearance": {
@@ -434,8 +527,8 @@ export const MESSAGE_REGISTRY = {
       "en": "Simple Mode",
       "zh": "极简模式"
     },
-    "mailbox": {
-      "en": "Mail Box",
+    "inbox": {
+      "en": "Inbox",
       "zh": "收件箱"
     },
     "query": {
@@ -451,7 +544,7 @@ export const MESSAGE_REGISTRY = {
       "zh": "保存到s3成功"
     },
     "sendbox": {
-      "en": "Send Box",
+      "en": "Sent",
       "zh": "发件箱"
     },
     "sendmail": {
@@ -528,6 +621,10 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.Header": {
+    "admin": {
+      "en": "Admin Console",
+      "zh": "管理后台"
+    },
     "accessHeader": {
       "en": "Access Password",
       "zh": "访问密码"
@@ -538,15 +635,15 @@ export const MESSAGE_REGISTRY = {
     },
     "dark": {
       "en": "Dark",
-      "zh": "暗色"
+      "zh": "深色"
     },
-    "home": {
-      "en": "Home",
-      "zh": "主页"
+    "mailbox": {
+      "en": "Mailbox",
+      "zh": "邮箱"
     },
     "light": {
       "en": "Light",
-      "zh": "亮色"
+      "zh": "浅色"
     },
     "menu": {
       "en": "Menu",
@@ -564,9 +661,9 @@ export const MESSAGE_REGISTRY = {
       "en": "Cloudflare Temp Email",
       "zh": "Cloudflare 临时邮件"
     },
-    "user": {
-      "en": "User",
-      "zh": "用户"
+    "userCenter": {
+      "en": "User Center",
+      "zh": "用户中心"
     }
   },
   "views.user.BindAddress": {
@@ -582,23 +679,27 @@ export const MESSAGE_REGISTRY = {
     },
     "accessHeader": {
       "en": "Admin Password",
-      "zh": "Admin 密码"
+      "zh": "管理员密码"
     },
     "accessTip": {
       "en": "Please enter the admin password",
-      "zh": "请输入 Admin 密码"
+      "zh": "请输入管理员密码"
     },
-    "account": {
-      "en": "Account",
-      "zh": "账号"
+    "mailbox_management": {
+      "en": "Mailbox Management",
+      "zh": "邮箱管理"
     },
-    "account_create": {
-      "en": "Create Account",
-      "zh": "创建账号"
+    "mailbox_list": {
+      "en": "Mailboxes",
+      "zh": "邮箱列表"
     },
-    "account_settings": {
-      "en": "Account Settings",
-      "zh": "账号设置"
+    "mailbox_create": {
+      "en": "Create Email Address",
+      "zh": "创建邮箱"
+    },
+    "mailbox_settings": {
+      "en": "Global Mailbox Settings",
+      "zh": "全局邮箱设置"
     },
     "adminAccount": {
       "en": "Admin",
@@ -634,19 +735,19 @@ export const MESSAGE_REGISTRY = {
     },
     "loginViaPassword": {
       "en": "Admin Password Login",
-      "zh": "Admin 密码登录"
+      "zh": "管理员密码登录"
     },
     "loginViaUserAdmin": {
-      "en": "User Admin Permission",
-      "zh": "用户管理员权限"
+      "en": "User Account (Admin Role)",
+      "zh": "用户账号（管理员权限）"
     },
     "logout": {
       "en": "Logout",
       "zh": "退出登录"
     },
     "logoutConfirmContent": {
-      "en": "Are you sure you want to logout from admin panel?",
-      "zh": "确定要退出管理员面板吗？"
+      "en": "Are you sure you want to log out of the admin console?",
+      "zh": "确定要退出管理后台吗？"
     },
     "logoutConfirmTitle": {
       "en": "Confirm Logout",
@@ -676,12 +777,16 @@ export const MESSAGE_REGISTRY = {
       "en": "Quick Setup",
       "zh": "快速设置"
     },
+    "redeemCodes": {
+      "en": "Redemption Codes",
+      "zh": "兑换码"
+    },
     "roleAddressConfig": {
       "en": "Role Address Config",
       "zh": "角色地址配置"
     },
     "sendBox": {
-      "en": "Send Box",
+      "en": "Sent",
       "zh": "发件箱"
     },
     "sendMail": {
@@ -729,22 +834,210 @@ export const MESSAGE_REGISTRY = {
       "zh": "Worker 配置"
     }
   },
+  "views.admin.RedeemCodes": {
+    "actions": {
+      "en": "Actions",
+      "zh": "操作"
+    },
+    "amount": {
+      "en": "Sending credits",
+      "zh": "发信额度"
+    },
+    "batchCreate": {
+      "en": "Batch Generate",
+      "zh": "批量生成"
+    },
+    "countLimit": {
+      "en": "Generate 1-{max} codes at a time.",
+      "zh": "每次可生成 1-{max} 个兑换码。"
+    },
+    "createdResult": {
+      "en": "Redemption codes generated: {created}.",
+      "zh": "已生成兑换码：{created} 个。"
+    },
+    "copy": {
+      "en": "Copy",
+      "zh": "复制"
+    },
+    "copied": {
+      "en": "Redemption code copied",
+      "zh": "兑换码已复制"
+    },
+    "copyFailed": {
+      "en": "Unable to copy the redemption code",
+      "zh": "复制兑换码失败"
+    },
+    "delete": {
+      "en": "Delete",
+      "zh": "删除"
+    },
+    "deleteConfirm": {
+      "en": "Delete this redemption code?",
+      "zh": "确定删除这个兑换码吗？"
+    },
+    "downloadCsv": {
+      "en": "Download CSV",
+      "zh": "下载 CSV"
+    },
+    "edit": {
+      "en": "Edit",
+      "zh": "编辑"
+    },
+    "emptyPrefix": {
+      "en": "No prefix",
+      "zh": "无前缀"
+    },
+    "emptyPrefixTip": {
+      "en": "Leave empty to redeem a mailbox without a prefix",
+      "zh": "留空即兑换无前缀邮箱地址"
+    },
+    "enabled": {
+      "en": "Enabled",
+      "zh": "启用"
+    },
+    "expiresAt": {
+      "en": "Expires at",
+      "zh": "有效期至"
+    },
+    "expired": {
+      "en": "Expired",
+      "zh": "已过期"
+    },
+    "export": {
+      "en": "Export",
+      "zh": "导出"
+    },
+    "exportLimit": {
+      "en": "Export rows (maximum {max})",
+      "zh": "导出条数（上限 {max}）"
+    },
+    "generationCount": {
+      "en": "Number to generate",
+      "zh": "生成数量"
+    },
+    "generate": {
+      "en": "Generate",
+      "zh": "生成"
+    },
+    "invalidExpiration": {
+      "en": "Select a future expiration time",
+      "zh": "请选择未来的有效期"
+    },
+    "invalidPrefix": {
+      "en": "Use only letters and digits, up to {max} characters. Leave empty for no prefix.",
+      "zh": "前缀仅支持英文字母和数字，最多 {max} 个字符；留空表示无前缀。"
+    },
+    "roleRequired": {
+      "en": "Select a role",
+      "zh": "请选择角色"
+    },
+    "code": {
+      "en": "Redemption code",
+      "zh": "兑换码"
+    },
+    "no": {
+      "en": "No",
+      "zh": "否"
+    },
+    "prefix": {
+      "en": "Address prefix",
+      "zh": "地址前缀"
+    },
+    "redeemedAt": {
+      "en": "Redeemed at",
+      "zh": "兑换时间"
+    },
+    "redeemedUser": {
+      "en": "Recipient account",
+      "zh": "兑换账号"
+    },
+    "resultAddress": {
+      "en": "Redeemed mailbox",
+      "zh": "已兑换邮箱"
+    },
+    "role": {
+      "en": "Role",
+      "zh": "角色"
+    },
+    "save": {
+      "en": "Save",
+      "zh": "保存"
+    },
+    "saved": {
+      "en": "Saved",
+      "zh": "保存成功"
+    },
+    "search": {
+      "en": "Search",
+      "zh": "查询"
+    },
+    "searchPlaceholder": {
+      "en": "Search redemption code",
+      "zh": "搜索兑换码"
+    },
+    "targetAddress": {
+      "en": "Recipient mailbox",
+      "zh": "兑换邮箱"
+    },
+    "type": {
+      "en": "Type",
+      "zh": "类型"
+    },
+    "typeFilter": {
+      "en": "Redemption code type",
+      "zh": "兑换码类型"
+    },
+    "typeAddress": {
+      "en": "Custom mailbox",
+      "zh": "专属邮箱"
+    },
+    "typeBalance": {
+      "en": "Sending credits",
+      "zh": "发信额度"
+    },
+    "typeRole": {
+      "en": "Role benefits",
+      "zh": "角色权益"
+    },
+    "valid": {
+      "en": "Active",
+      "zh": "有效"
+    },
+    "yes": {
+      "en": "Yes",
+      "zh": "是"
+    }
+  },
   "views.User": {
     "address_management": {
-      "en": "Address Management",
-      "zh": "地址管理"
+      "en": "Mailbox Management",
+      "zh": "邮箱管理"
     },
     "bind_address": {
-      "en": "Bind Mail Address",
+      "en": "Link Email Address",
       "zh": "绑定邮箱地址"
     },
+    "send_mail": {
+      "en": "Send Mail",
+      "zh": "发送邮件"
+    },
     "user_mail_box_tab": {
-      "en": "Mail Box",
+      "en": "Inbox",
       "zh": "收件箱"
     },
     "user_settings": {
       "en": "User Settings",
       "zh": "用户设置"
+    }
+  },
+  "views.user.UserSendBox": {
+    "noAddress": {
+      "en": "Select a bound email address to continue",
+      "zh": "请选择一个已绑定的邮箱地址"
+    },
+    "sendbox": {
+      "en": "Sent",
+      "zh": "发件箱"
     }
   },
   "views.user.UserLogin": {
@@ -753,8 +1046,8 @@ export const MESSAGE_REGISTRY = {
       "zh": "未开启邮箱验证或未开启注册功能，无法重置密码，请联系管理员"
     },
     "email": {
-      "en": "Email",
-      "zh": "邮箱"
+      "en": "Account Email",
+      "zh": "用户邮箱"
     },
     "forgotPassword": {
       "en": "Forgot Password",
@@ -781,16 +1074,16 @@ export const MESSAGE_REGISTRY = {
       "zh": "请完成人机验证"
     },
     "pleaseInput": {
-      "en": "Please input email and password",
-      "zh": "请输入邮箱和密码"
+      "en": "Please enter the account email and password",
+      "zh": "请输入用户邮箱和密码"
     },
     "pleaseInputCode": {
       "en": "Please input code",
       "zh": "请输入验证码"
     },
     "pleaseInputEmail": {
-      "en": "Please input email",
-      "zh": "请输入邮箱"
+      "en": "Please enter the account email",
+      "zh": "请输入用户邮箱"
     },
     "pleaseLogin": {
       "en": "Please login",
@@ -823,8 +1116,8 @@ export const MESSAGE_REGISTRY = {
   },
   "views.user.UserBar": {
     "currentUser": {
-      "en": "Current Login User",
-      "zh": "当前登录用户"
+      "en": "Current User",
+      "zh": "当前用户"
     },
     "fetchUserSettingsError": {
       "en": "Login password is invalid or account not exist, it may be network connection issue, please try again later.",
@@ -832,21 +1125,45 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.user.AddressManagement": {
+    "expires_at": {
+      "en": "Expires At",
+      "zh": "过期时间"
+    },
+    "expiredPendingDeletion": {
+      "en": "Expired (Pending Deletion)",
+      "zh": "已过期（待删除）"
+    },
+    "neverExpires": {
+      "en": "Never",
+      "zh": "永不过期"
+    },
+    "unbindPasswordTip": {
+      "en": "Save the mailbox password before unlinking so you can log in again.",
+      "zh": "解绑前请保存邮箱密码，以便之后重新登录。"
+    },
     "actions": {
       "en": "Actions",
       "zh": "操作"
     },
-    "address": {
-      "en": "Address",
-      "zh": "地址"
+    "addressQueryTip": {
+      "en": "Leave blank to query all email addresses",
+      "zh": "留空查询所有邮箱地址"
     },
-    "changeMailAddress": {
-      "en": "Change Address",
-      "zh": "切换地址"
+    "address": {
+      "en": "Mailboxes",
+      "zh": "邮箱列表"
+    },
+    "openMailbox": {
+      "en": "Open Mailbox",
+      "zh": "进入邮箱"
+    },
+    "query": {
+      "en": "Query",
+      "zh": "查询"
     },
     "create_or_bind": {
-      "en": "Create or Bind",
-      "zh": "创建或绑定"
+      "en": "Add Mailbox",
+      "zh": "添加邮箱"
     },
     "mail_count": {
       "en": "Mail Count",
@@ -856,9 +1173,13 @@ export const MESSAGE_REGISTRY = {
       "en": "Total",
       "zh": "总数"
     },
-    "name": {
-      "en": "Name",
-      "zh": "名称"
+    "invalidQuery": {
+      "en": "Search term must be at most 100 characters and cannot contain % or _",
+      "zh": "搜索词最长 100 个字符，且不能包含 % 或 _"
+    },
+    "emailAddress": {
+      "en": "Email Address",
+      "zh": "邮箱地址"
     },
     "send_count": {
       "en": "Send Count",
@@ -873,16 +1194,16 @@ export const MESSAGE_REGISTRY = {
       "zh": "目标用户邮箱"
     },
     "transferAddress": {
-      "en": "Transfer Address",
-      "zh": "转移地址"
+      "en": "Transfer Mailbox",
+      "zh": "转移邮箱"
     },
     "transferAddressTip": {
       "en": "Transfer address to another user will remove the address from your account and transfer it to another user. Are you sure to transfer the address?",
       "zh": "转移地址到其他用户将会从你的账户中移除此地址并转移给其他用户。确定要转移地址吗？"
     },
     "unbindAddress": {
-      "en": "Unbind Address",
-      "zh": "解绑地址"
+      "en": "Unlink Mailbox",
+      "zh": "解绑邮箱"
     },
     "unbindAddressTip": {
       "en": "Before unbinding, please switch to this email address and save the email address credential.",
@@ -890,9 +1211,21 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.index.AccountSettings": {
+    "mailAiAssistant": {
+      "en": "Mail AI Assistant",
+      "zh": "邮件 AI 助手"
+    },
+    "translationLanguage": {
+      "en": "Translation language",
+      "zh": "翻译目标语言"
+    },
+    "followInterfaceLanguage": {
+      "en": "Follow interface language",
+      "zh": "跟随界面语言"
+    },
     "changePassword": {
-      "en": "Change Address Password",
-      "zh": "修改地址密码"
+      "en": "Change Mailbox Password",
+      "zh": "修改邮箱密码"
     },
     "clearInbox": {
       "en": "Clear Inbox",
@@ -914,17 +1247,17 @@ export const MESSAGE_REGISTRY = {
       "en": "Confirm Password",
       "zh": "确认密码"
     },
-    "deleteAccount": {
-      "en": "Delete Email Address",
-      "zh": "删除邮箱地址"
+    "deleteMailbox": {
+      "en": "Delete Mailbox",
+      "zh": "删除邮箱"
     },
     "deleteAccountConfirm": {
       "en": "Are you sure you want to delete this email address and all of its emails? This does not delete your user account.",
       "zh": "确定要删除当前邮箱地址及其中的所有邮件吗？此操作不会删除你的用户账号。"
     },
     "logout": {
-      "en": "Log Out of Address",
-      "zh": "退出地址登录"
+      "en": "Log Out of Mailbox",
+      "zh": "退出邮箱登录"
     },
     "logoutConfirm": {
       "en": "Are you sure you want to log out of the current email address?",
@@ -945,6 +1278,10 @@ export const MESSAGE_REGISTRY = {
     "showAddressCredential": {
       "en": "Credentials & Connection Methods",
       "zh": "地址凭证与连接方式"
+    },
+    "showSessionToken": {
+      "en": "View Session Token",
+      "zh": "查看当前会话 Token"
     },
     "success": {
       "en": "Success",
@@ -1140,8 +1477,8 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.index.SimpleIndex": {
-    "accountSettings": {
-      "en": "Email Settings",
+    "mailboxSettings": {
+      "en": "Mailbox Settings",
       "zh": "邮箱设置"
     },
     "addressCopied": {
@@ -1183,6 +1520,10 @@ export const MESSAGE_REGISTRY = {
     "prevPage": {
       "en": "Previous",
       "zh": "上一页"
+    },
+    "readStatusUpdated": {
+      "en": "Read status updated",
+      "zh": "已读状态已更新"
     },
     "refreshAfter": {
       "en": "Refresh After {msg} Seconds",
@@ -1237,12 +1578,12 @@ export const MESSAGE_REGISTRY = {
       "zh": "请复制邮箱地址凭证，你可以使用它登录你的邮箱。"
     },
     "addressManage": {
-      "en": "Manage",
-      "zh": "地址管理"
+      "en": "Mailbox Management",
+      "zh": "邮箱管理"
     },
     "addressPassword": {
-      "en": "Address Password",
-      "zh": "地址密码"
+      "en": "Mailbox Password",
+      "zh": "邮箱密码"
     },
     "fetchAddressError": {
       "en": "Mail address credential is invalid or account not exist, it may be network connection issue, please try again later.",
@@ -1256,9 +1597,9 @@ export const MESSAGE_REGISTRY = {
       "en": "OK",
       "zh": "确定"
     },
-    "userLogin": {
-      "en": "User Login",
-      "zh": "用户登录"
+    "userCenter": {
+      "en": "User Center",
+      "zh": "用户中心"
     }
   },
   "views.admin.SendBox": {
@@ -1412,6 +1753,18 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.admin.Account": {
+    "expires_at": {
+      "en": "Expires At",
+      "zh": "过期时间"
+    },
+    "expiredPendingDeletion": {
+      "en": "Expired (Pending Deletion)",
+      "zh": "已过期（待删除）"
+    },
+    "neverExpires": {
+      "en": "Never",
+      "zh": "永不过期"
+    },
     "actions": {
       "en": "Actions",
       "zh": "操作"
@@ -1425,8 +1778,8 @@ export const MESSAGE_REGISTRY = {
       "zh": "请复制邮箱地址凭证，你可以使用它登录你的邮箱。"
     },
     "addressQueryTip": {
-      "en": "Leave blank to query all addresses",
-      "zh": "留空查询所有地址"
+      "en": "Leave blank to query all email addresses",
+      "zh": "留空查询所有邮箱地址"
     },
     "clearInbox": {
       "en": "Clear Inbox",
@@ -1452,12 +1805,12 @@ export const MESSAGE_REGISTRY = {
       "en": "Delete",
       "zh": "删除"
     },
-    "deleteAccount": {
-      "en": "Delete Account",
+    "deleteMailbox": {
+      "en": "Delete Mailbox",
       "zh": "删除邮箱"
     },
     "deleteTip": {
-      "en": "Are you sure to delete this email?",
+      "en": "Are you sure you want to delete this mailbox?",
       "zh": "确定要删除这个邮箱吗？"
     },
     "itemCount": {
@@ -1492,9 +1845,9 @@ export const MESSAGE_REGISTRY = {
       "en": "Are you sure to delete selected addresses?",
       "zh": "确定要删除选中的邮箱吗？"
     },
-    "name": {
-      "en": "Name",
-      "zh": "名称"
+    "emailAddress": {
+      "en": "Email Address",
+      "zh": "邮箱地址"
     },
     "newPassword": {
       "en": "New Password",
@@ -1505,8 +1858,8 @@ export const MESSAGE_REGISTRY = {
       "zh": "密码重置成功"
     },
     "pleaseSelectAddress": {
-      "en": "Please select address",
-      "zh": "请选择地址"
+      "en": "Please select a mailbox",
+      "zh": "请选择邮箱"
     },
     "query": {
       "en": "Query",
@@ -1628,28 +1981,38 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.admin.Statistics": {
-    "activeAddressCount30days": {
-      "en": "30 days Active Address Count",
-      "zh": "30天活跃邮箱地址总数"
-    },
-    "activeAddressCount7days": {
-      "en": "7 days Active Address Count",
-      "zh": "7天活跃邮箱地址总数"
-    },
+    "refresh": { "en": "Refresh", "zh": "刷新" },
+    "dateRange": { "en": "Time range", "zh": "时间范围" },
+    "days7": { "en": "Last 7 days", "zh": "近 7 天" },
+    "days30": { "en": "Last 30 days", "zh": "近 30 天" },
+    "today": { "en": "Today", "zh": "今天" },
+    "rangeLimit": { "en": "Select a range of up to 30 days.", "zh": "单次最多查看 30 天，请缩小日期范围。" },
+    "rangeHelp": { "en": "Up to 30 days", "zh": "最多 30 天" },
+    "applyRange": { "en": "Apply", "zh": "应用" },
+    "received": { "en": "Incoming mail", "zh": "接收邮件数" },
+    "newAddresses": { "en": "Mailboxes created", "zh": "邮箱创建数" },
+    "sent": { "en": "Outgoing mail", "zh": "发送邮件数" },
+    "newUsers": { "en": "User registrations", "zh": "用户注册数" },
+    "chartLabel": { "en": "{title}: {count}", "zh": "{title}：{count}" },
+    "loadError": { "en": "Could not load statistics. Try refreshing.", "zh": "统计加载失败，请刷新重试。" },
+    "activeAddressCount7days": { "en": "Active mailboxes (7 days)", "zh": "7 天活跃邮箱" },
+    "activeAddressCount30days": { "en": "Active mailboxes (30 days)", "zh": "30 天活跃邮箱" },
+    "activeUserCount7days": { "en": "Active users (7 days)", "zh": "7 天活跃用户" },
+    "activeUserCount30days": { "en": "Active users (30 days)", "zh": "30 天活跃用户" },
     "addressCount": {
-      "en": "Address Count",
-      "zh": "邮箱地址总数"
+      "en": "Total mailboxes",
+      "zh": "邮箱总数"
     },
     "mailCount": {
-      "en": "Mail Count",
+      "en": "Total mail",
       "zh": "邮件总数"
     },
     "sendMailCount": {
-      "en": "Send Mail Count",
-      "zh": "发送邮件总数"
+      "en": "Total sent",
+      "zh": "发件总数"
     },
     "userCount": {
-      "en": "User Count",
+      "en": "Total users",
       "zh": "用户总数"
     }
   },
@@ -1659,8 +2022,8 @@ export const MESSAGE_REGISTRY = {
       "zh": "操作"
     },
     "address": {
-      "en": "Address",
-      "zh": "地址"
+      "en": "Email Address",
+      "zh": "邮箱地址"
     },
     "balance": {
       "en": "Balance",
@@ -1716,6 +2079,10 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.index.LocalAddress": {
+    "loginMethod": {
+      "en": "Login Method",
+      "zh": "登录方式"
+    },
     "actions": {
       "en": "Actions",
       "zh": "操作"
@@ -1946,9 +2313,9 @@ export const MESSAGE_REGISTRY = {
       "en": "Mail Count",
       "zh": "邮件数量"
     },
-    "name": {
-      "en": "Name",
-      "zh": "名称"
+    "emailAddress": {
+      "en": "Email Address",
+      "zh": "邮箱地址"
     },
     "send_count": {
       "en": "Send Count",
@@ -1965,8 +2332,8 @@ export const MESSAGE_REGISTRY = {
       "zh": "操作"
     },
     "address_count": {
-      "en": "Address Count",
-      "zh": "地址数量"
+      "en": "Mailbox Count",
+      "zh": "邮箱数量"
     },
     "changeRole": {
       "en": "Change Role",
@@ -1997,8 +2364,8 @@ export const MESSAGE_REGISTRY = {
       "zh": "域名"
     },
     "email": {
-      "en": "Email",
-      "zh": "邮箱"
+      "en": "Account Email",
+      "zh": "用户邮箱"
     },
     "itemCount": {
       "en": "itemCount",
@@ -2037,8 +2404,8 @@ export const MESSAGE_REGISTRY = {
       "zh": "成功"
     },
     "userAddressManagement": {
-      "en": "Address Management",
-      "zh": "地址管理"
+      "en": "Mailbox Management",
+      "zh": "邮箱管理"
     },
     "user_email": {
       "en": "User Email",
@@ -2095,10 +2462,127 @@ export const MESSAGE_REGISTRY = {
       "zh": "Telegram 白名单(手动输入 Chat ID, 回车增加)"
     }
   },
+  "views.admin.BatchExportModal": {
+    "title": {
+      "en": "Export login links",
+      "zh": "导出登录链接"
+    },
+    "spreadsheet": {
+      "en": "Spreadsheet-safe CSV (Excel, Google Sheets)",
+      "zh": "电子表格安全 CSV（Excel、Google 表格）"
+    },
+    "spreadsheetTip": {
+      "en": "Cells that start with =, +, -, {'@'}, tab or carriage return get a leading ' so spreadsheets keep them as text. Programs reading this file will see the ' as part of the value.",
+      "zh": "以 =、+、-、{'@'}、制表符或回车开头的单元格会加上前导 '，使表格软件将其作为文本显示。程序读取此文件时，' 会成为值的一部分。"
+    },
+    "raw": {
+      "en": "Lossless CSV (scripts and programs)",
+      "zh": "无损 CSV（脚本和程序）"
+    },
+    "rawTip": {
+      "en": "Standard CSV with the original addresses and login links unchanged. Do not open it in a spreadsheet if an address starts with =, +, - or {'@'}.",
+      "zh": "标准 CSV，原样保留地址和登录链接。如果地址以 =、+、- 或 {'@'} 开头，请勿用表格软件打开。"
+    },
+    "download": {
+      "en": "Download CSV",
+      "zh": "下载 CSV"
+    },
+    "close": {
+      "en": "Close",
+      "zh": "关闭"
+    }
+  },
+  "views.admin.BatchCreate": {
+    "randomNameTip": { "en": "Mailbox names are generated randomly.", "zh": "邮箱名称将随机生成。" },
+    "batchCount": {
+      "en": "Batch count (1–100)",
+      "zh": "批量数量（1–100）"
+    },
+    "createBatch": {
+      "en": "Create batch",
+      "zh": "批量创建"
+    },
+    "batchValidation": {
+      "en": "Choose a domain and an integer count from 1 to 100. Custom subdomains cannot be empty.",
+      "zh": "请选择域名并输入 1–100 的整数数量，自定义子域名不能为空。"
+    },
+    "batchNameError": {
+      "en": "The configured address normalization cannot produce a valid random name.",
+      "zh": "配置的地址规范化规则无法生成有效的随机名称。"
+    },
+    "batchProgress": {
+      "en": "Completed: {completed} / {requested}",
+      "zh": "已完成：{completed} / {requested}"
+    },
+    "batchStopped": {
+      "en": "Batch stopped. Interrupted requests may have created a mailbox with an unknown outcome. Known successes can still be exported.",
+      "zh": "批量创建已停止。中断的请求可能已创建邮箱，结果未知。仍可导出已确认成功的记录。"
+    },
+    "exportCsv": {
+      "en": "Export CSV",
+      "zh": "导出 CSV"
+    },
+    "clearResults": {
+      "en": "Clear results",
+      "zh": "清空结果"
+    },
+    "batchTotal": {
+      "en": "Saved results: {count}",
+      "zh": "已保存结果：{count}"
+    },
+    "batchSecurity": {
+      "en": "Anyone holding these links can access the mailboxes. Private deployments still require site-access credentials. Results stay in memory until you leave this view or clear them.",
+      "zh": "任何持有这些链接的人都可访问邮箱。私有部署仍需要站点访问凭据。结果仅保存在内存中，离开此页面或清空后即消失。"
+    },
+  },
   "views.admin.CreateAccount": {
+    "expiresAt": {
+      "en": "Expiration (Optional)",
+      "zh": "过期时间（可选）"
+    },
+    "neverExpires": {
+      "en": "Never expires",
+      "zh": "永不过期"
+    },
+    "expiry1h": {
+      "en": "1 hour",
+      "zh": "1 小时"
+    },
+    "expiry24h": {
+      "en": "24 hours",
+      "zh": "24 小时"
+    },
+    "expiry3d": {
+      "en": "3 days",
+      "zh": "3 天"
+    },
+    "expiry7d": {
+      "en": "1 week",
+      "zh": "1 周"
+    },
+    "expiry30d": {
+      "en": "30 days",
+      "zh": "30 天"
+    },
+    "expiryCustom": {
+      "en": "Custom date & time (YYYY-MM-DD HH:mm:ss)",
+      "zh": "自定义日期时间 (YYYY-MM-DD HH:mm:ss)"
+    },
+    "selectExpiryDateTime": {
+      "en": "YYYY-MM-DD HH:mm:ss",
+      "zh": "YYYY-MM-DD HH:mm:ss"
+    },
+    "invalidExpiryDateTime": {
+      "en": "Please select a valid future expiration date & time",
+      "zh": "请选择将来的有效过期日期时间"
+    },
+    "creationMode": { "en": "Creation mode", "zh": "创建方式" },
+    "singleMode": { "en": "Single creation", "zh": "单个创建" },
+    "batchMode": { "en": "Batch creation", "zh": "批量创建" },
+    "domain": { "en": "Domain", "zh": "域名" },
     "address": {
-      "en": "Address",
-      "zh": "地址"
+      "en": "Email Address",
+      "zh": "邮箱地址"
     },
     "addressCredential": {
       "en": "Mail Address Credential",
@@ -2109,12 +2593,12 @@ export const MESSAGE_REGISTRY = {
       "zh": "请复制邮箱地址凭证，你可以使用它登录你的邮箱。"
     },
     "addressPassword": {
-      "en": "Address Password",
-      "zh": "地址密码"
+      "en": "Mailbox Password",
+      "zh": "邮箱密码"
     },
-    "creatNewEmail": {
-      "en": "Create New Email",
-      "zh": "创建新邮箱"
+    "createEmailAddress": {
+      "en": "Create Email Address",
+      "zh": "创建邮箱"
     },
     "enableCustomSubdomain": {
       "en": "Use Custom Subdomain",
@@ -2131,6 +2615,10 @@ export const MESSAGE_REGISTRY = {
     "fillInAllFields": {
       "en": "Please fill in all fields",
       "zh": "请填写完整信息"
+    },
+    "generateName": {
+      "en": "Generate Fake Name",
+      "zh": "生成随机名字"
     },
     "linkWithAddressCredential": {
       "en": "Open to auto login email link",
@@ -2356,6 +2844,10 @@ export const MESSAGE_REGISTRY = {
       "en": "Only affects /api/new_address and /admin/new_address domain validation. Example: when enabled, foo.example.com can match configured base domain example.com.",
       "zh": "仅影响 /api/new_address 和 /admin/new_address 的域名校验。例如开启后，foo.example.com 可以匹配已配置的基础域名 example.com。"
     },
+    "delete_original": {
+      "en": "Delete original after forwarding",
+      "zh": "转发成功后删除原邮件"
+    },
     "delete_rule": {
       "en": "Delete",
       "zh": "删除"
@@ -2472,9 +2964,17 @@ export const MESSAGE_REGISTRY = {
       "en": "e.g. gmail.com",
       "zh": "例如: gmail.com"
     },
+    "recipient_patterns": {
+      "en": "Recipient Address Regex (Optional)",
+      "zh": "收件人地址正则（可选）"
+    },
+    "recipient_patterns_placeholder": {
+      "en": "e.g. admin",
+      "zh": "例如: admin"
+    },
     "source_patterns_tip": {
-      "en": "Domain list filters by recipient address, source regex filters by sender address. Both conditions must match for forwarding (AND logic). Leave either empty to skip that filter.",
-      "zh": "域名列表按收件地址过滤，来源正则按发件地址过滤，两者均为可选。同时配置时需同时满足（AND 逻辑），留空则跳过该条件。"
+      "en": "Domain, sender regex and recipient regex filters must all match. Empty filters are ignored. Regex matching is case-insensitive and uses the full envelope address, not the message headers.",
+      "zh": "域名、来源正则和收件人正则需同时满足，留空则跳过该条件。正则不区分大小写，匹配完整的信封地址，而非邮件头。"
     },
     "successTip": {
       "en": "Save Success",
@@ -2500,6 +3000,10 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.admin.Maintenance": {
+    "expiredAddressLabel": {
+      "en": "Cleanup expired addresses",
+      "zh": "清理已过期的邮箱地址"
+    },
     "addCustomSql": {
       "en": "Add Custom SQL",
       "zh": "添加自定义 SQL"
@@ -2594,6 +3098,46 @@ export const MESSAGE_REGISTRY = {
     }
   },
   "views.common.Login": {
+    "expiresAt": {
+      "en": "Expiration (Optional)",
+      "zh": "过期时间（可选）"
+    },
+    "neverExpires": {
+      "en": "Never expires",
+      "zh": "永不过期"
+    },
+    "expiry1h": {
+      "en": "1 hour",
+      "zh": "1 小时"
+    },
+    "expiry24h": {
+      "en": "24 hours",
+      "zh": "24 小时"
+    },
+    "expiry3d": {
+      "en": "3 days",
+      "zh": "3 天"
+    },
+    "expiry7d": {
+      "en": "1 week",
+      "zh": "1 周"
+    },
+    "expiry30d": {
+      "en": "30 days",
+      "zh": "30 天"
+    },
+    "expiryCustom": {
+      "en": "Custom date & time (YYYY-MM-DD HH:mm:ss)",
+      "zh": "自定义日期时间 (YYYY-MM-DD HH:mm:ss)"
+    },
+    "selectExpiryDateTime": {
+      "en": "YYYY-MM-DD HH:mm:ss",
+      "zh": "YYYY-MM-DD HH:mm:ss"
+    },
+    "invalidExpiryDateTime": {
+      "en": "Please select a valid future expiration date & time",
+      "zh": "请选择将来的有效过期日期时间"
+    },
     "autoGeneratedName": {
       "en": "Auto-generated name",
       "zh": "自动生成名称"
@@ -2619,12 +3163,12 @@ export const MESSAGE_REGISTRY = {
       "zh": "凭据登录"
     },
     "email": {
-      "en": "Email",
-      "zh": "邮箱"
+      "en": "Email Address",
+      "zh": "邮箱地址"
     },
     "emailPasswordRequired": {
-      "en": "Email and password are required",
-      "zh": "邮箱和密码不能为空"
+      "en": "Email address and mailbox password are required",
+      "zh": "邮箱地址和邮箱密码不能为空"
     },
     "enableRandomSubdomain": {
       "en": "Use Random Subdomain",
@@ -2639,8 +3183,16 @@ export const MESSAGE_REGISTRY = {
       "zh": "生成随机名字"
     },
     "getNewEmail": {
-      "en": "Create New Email",
-      "zh": "创建新邮箱"
+      "en": "Create Email Address",
+      "zh": "创建邮箱"
+    },
+    "useRedeemCode": {
+      "en": "Use Redemption Code",
+      "zh": "使用兑换码"
+    },
+    "redeemEntryTip": {
+      "en": "Use a redemption code to unlock advanced access.",
+      "zh": "使用兑换码可解锁高级权限"
     },
     "normalSubdomain": {
       "en": "Normal Domain",
@@ -2663,8 +3215,8 @@ export const MESSAGE_REGISTRY = {
       "zh": "帮助"
     },
     "login": {
-      "en": "Login",
-      "zh": "登录"
+      "en": "Log In to Mailbox",
+      "zh": "登录邮箱"
     },
     "loginAndBind": {
       "en": "Login and Bind",
@@ -2675,8 +3227,8 @@ export const MESSAGE_REGISTRY = {
       "zh": "确定"
     },
     "password": {
-      "en": "Password",
-      "zh": "密码"
+      "en": "Mailbox Password",
+      "zh": "邮箱密码"
     },
     "passwordLogin": {
       "en": "Password Login",
@@ -2689,6 +3241,164 @@ export const MESSAGE_REGISTRY = {
     "randomSubdomainTip": {
       "en": "When enabled, the created address will use a random subdomain. Recommended for receiving only. Requires a wildcard MX DNS record on the base domain — see the random subdomain docs.",
       "zh": "启用后，创建出来的地址会自动挂在随机子域名下，建议仅用于收件。需要在基础域名 DNS 中配置通配 MX 记录，详见随机子域名文档。"
+    }
+  },
+  "views.Redeem": {
+    "address": {
+      "en": "Email address",
+      "zh": "邮箱地址"
+    },
+    "addressCredential": {
+      "en": "Mailbox access credential",
+      "zh": "邮箱访问凭证"
+    },
+    "addressPassword": {
+      "en": "Address password",
+      "zh": "邮箱密码"
+    },
+    "addressSuccess": {
+      "en": "Redemption complete. Keep the mailbox credentials below secure.",
+      "zh": "兑换成功，请妥善保存以下邮箱凭证。"
+    },
+    "autoName": {
+      "en": "Generated automatically",
+      "zh": "自动生成"
+    },
+    "back": {
+      "en": "Back to mailbox",
+      "zh": "返回邮箱"
+    },
+    "balanceDescription": {
+      "en": "Redeem {amount} sending credits for a mailbox.",
+      "zh": "为指定邮箱兑换 {amount} 次发信额度。"
+    },
+    "balanceSuccess": {
+      "en": "Added {amount} sending credits to {address}.",
+      "zh": "已为 {address} 增加 {amount} 次发信额度。"
+    },
+    "balanceTitle": {
+      "en": "Sending credits",
+      "zh": "发信额度"
+    },
+    "checkCode": {
+      "en": "Look up code",
+      "zh": "查询兑换码"
+    },
+    "codeLabel": {
+      "en": "Redemption code",
+      "zh": "兑换码"
+    },
+    "codePlaceholder": {
+      "en": "Enter your code",
+      "zh": "输入你的兑换码"
+    },
+    "categoryTitle": {
+      "en": "Available benefits",
+      "zh": "可兑换权益"
+    },
+    "confirmBalance": {
+      "en": "Confirm redemption",
+      "zh": "确认兑换"
+    },
+    "confirmRole": {
+      "en": "Confirm redemption",
+      "zh": "确认兑换"
+    },
+    "createAddress": {
+      "en": "Redeem mailbox",
+      "zh": "兑换邮箱地址"
+    },
+    "customSubdomain": {
+      "en": "Custom subdomain",
+      "zh": "自定义子域名"
+    },
+    "expired": {
+      "en": "Expired",
+      "zh": "已过期"
+    },
+    "getCode": {
+      "en": "Get a redemption code",
+      "zh": "获取兑换码"
+    },
+    "noPrefixDescription": {
+      "en": "Redeem one mailbox without a prefix.",
+      "zh": "可兑换 1 个无前缀邮箱地址。"
+    },
+    "normalDomain": {
+      "en": "Normal domain",
+      "zh": "普通域名"
+    },
+    "openAddress": {
+      "en": "Open mailbox",
+      "zh": "打开邮箱"
+    },
+    "prefixDescription": {
+      "en": "Redeem one mailbox beginning with {prefix}.",
+      "zh": "可兑换 1 个以 {prefix} 开头的邮箱地址。"
+    },
+    "prefixTitle": {
+      "en": "Custom mailbox",
+      "zh": "专属邮箱"
+    },
+    "randomName": {
+      "en": "Generate name",
+      "zh": "随机生成"
+    },
+    "randomSubdomain": {
+      "en": "Random subdomain",
+      "zh": "随机子域名"
+    },
+    "redeemAnother": {
+      "en": "Redeem another code",
+      "zh": "继续兑换"
+    },
+    "redeemed": {
+      "en": "Used",
+      "zh": "已使用"
+    },
+    "redeemNow": {
+      "en": "Redeem now",
+      "zh": "立即兑换"
+    },
+    "roleDescription": {
+      "en": "Grant the {role} benefits to a specified account.",
+      "zh": "为指定账号开通 {role} 角色权益。"
+    },
+    "roleSuccess": {
+      "en": "The {role} benefits are now active for {email}.",
+      "zh": "已为 {email} 开通 {role} 角色权益。"
+    },
+    "roleTitle": {
+      "en": "Role benefits",
+      "zh": "角色权益"
+    },
+    "targetAddress": {
+      "en": "Target email address",
+      "zh": "目标邮箱地址"
+    },
+    "unused": {
+      "en": "Unused",
+      "zh": "未使用"
+    },
+    "success": {
+      "en": "Redemption complete",
+      "zh": "兑换成功"
+    },
+    "title": {
+      "en": "Redeem benefits",
+      "zh": "兑换权益"
+    },
+    "userEmail": {
+      "en": "Recipient account",
+      "zh": "接收账号"
+    },
+    "viewResult": {
+      "en": "View redemption result",
+      "zh": "查看兑换结果"
+    },
+    "userEmailPlaceholder": {
+      "en": "Enter the account email",
+      "zh": "请输入账号邮箱"
     }
   },
   "views.admin.Webhook": {
