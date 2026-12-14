@@ -8,12 +8,13 @@ import { CONSTANTS } from './constants';
 import { AdminWebhookSettings, ExtractResult, WebhookMail, WebhookSettings } from './models';
 import i18n from './i18n';
 import { formatWebhookBody, getWebhookAttachments } from './utils/webhook';
+import { validateOutboundUrl } from './utils/ssrf';
 import { compileFilter, type FilterValues } from './utils/filter';
 import { commonParseMail } from './utils/mail_parser';
 import { isAddressExpiryEnabled, normalizeAddressExpiresAt, shouldRejectExpiryInput } from './utils/address_expiry';
 import {
     allowRandomSubdomainForDomain, checkNameBlockList, checkNameRegex, findMatchedAllowedDomain,
-    generateRandomSubdomain, getAddressCreationSubdomainMatchStatus, getNameRegex,
+    DEFAULT_NAME_REGEX, generateRandomSubdomain, getAddressCreationSubdomainMatchStatus, getNameRegex,
 } from './utils/address_creation';
 
 const MAX_RANDOM_SUBDOMAIN_ATTEMPTS = 5;
@@ -167,6 +168,7 @@ const insertAddressRecord = async (
             ).bind(address, expiry).run();
             if (success) return;
         }
+        console.error("[insertAddressRecord] insert returned success: false:", address.slice(0, 254));
         throw new Error(msgs.FailedCreateAddressMsg);
     }
 
@@ -182,6 +184,7 @@ const insertAddressRecord = async (
         ).bind(address).run();
         if (success) return;
     }
+    console.error("[insertAddressRecord] insert returned success: false:", address.slice(0, 254));
     throw new Error(msgs.FailedCreateAddressMsg);
 }
 
@@ -215,7 +218,14 @@ export const newAddress = async (
         throw new Error(msgs.AddressExpiryDisabledMsg);
     }
     // trim whitespace and remove special characters
-    name = name.trim().replace(getNameRegex(c), '')
+    const nameRegex = getNameRegex(c);
+    name = name.trim();
+    // the default filter only keeps [a-z0-9], so fold case instead of dropping uppercase letters;
+    // custom ADDRESS_REGEX rules keep their own case handling
+    if (nameRegex === DEFAULT_NAME_REGEX) {
+        name = name.toLowerCase();
+    }
+    name = name.replace(nameRegex, '')
     // check name
     if (enableCheckNameRegex) {
         await checkNameBlockList(c, name);
@@ -314,6 +324,9 @@ export const newAddress = async (
                 }
                 throw new Error(msgs.AddressAlreadyExistsMsg)
             }
+            // the generic message hides the real cause, so log it for the worker logs
+            console.error("[newAddress] failed to create address:", address.slice(0, 254),
+                typeof message === "string" ? message.slice(0, 2048) : "Unknown error")
             throw new Error(msgs.FailedCreateAddressMsg)
         }
     }
@@ -661,10 +674,15 @@ export const handleMailListQuery = async (
     if (offset == null || offset == undefined || offset < 0) return c.text(msgs.InvalidOffsetMsg, 400);
     const orderClause = orderBy || 'id desc';
     const resultsQuery = `${query} order by ${orderClause} limit ? offset ?`;
+    const simplePagination = c.req.query("pagination") === "simple";
     const { results } = await c.env.DB.prepare(resultsQuery).bind(
-        ...params, limit, offset
+        ...params, simplePagination ? limit + 1 : limit, offset
     ).all();
-    const resolvedResults = await resolveRawEmailList(results);
+    const page = simplePagination ? results.slice(0, limit) : results;
+    const resolvedResults = await resolveRawEmailList(c.env.DB, page);
+    if (simplePagination) {
+        return c.json({ results: resolvedResults, hasMore: results.length > limit });
+    }
     const count = offset == 0 ? await c.env.DB.prepare(
         countQuery
     ).bind(...params).first("count") : 0;
@@ -751,13 +769,36 @@ export function compileWebhookFilter(filter: unknown): (
 export async function sendWebhook(
     settings: WebhookSettings, formatMap: WebhookMail
 ): Promise<{ success: boolean, message?: string }> {
-    // send webhook
+    // SSRF guard: the URL is user-configured (per-address webhooks can be
+    // set by any address holder), so never fetch private/local targets.
+    const urlError = validateOutboundUrl(settings.url);
+    if (urlError) {
+        return { success: false, message: `send webhook error: ${urlError}` };
+    }
+    if (typeof settings.body !== 'string') {
+        return { success: false, message: 'send webhook error: invalid body' };
+    }
+    let headers: Record<string, string>;
+    try {
+        headers = JSON.parse(settings.headers);
+    } catch {
+        return { success: false, message: 'send webhook error: invalid headers JSON' };
+    }
     const body = formatWebhookBody(settings.body, formatMap);
-    const response = await fetch(settings.url, {
-        method: settings.method,
-        headers: JSON.parse(settings.headers),
-        body: body
-    });
+    let response: Response;
+    try {
+        response = await fetch(settings.url, {
+            method: settings.method,
+            headers,
+            body: body,
+            // Do not follow redirects: a public URL must not bounce the
+            // request (with mail content) to a private/internal target.
+            redirect: 'manual',
+        });
+    } catch (error) {
+        console.log("send webhook error", error);
+        return { success: false, message: `send webhook error: ${error instanceof Error ? error.message : String(error)}` };
+    }
     if (!response.ok) {
         console.log("send webhook error", response.status, response.statusText);
         return { success: false, message: `send webhook error: ${response.status} ${response.statusText}` };
@@ -799,7 +840,14 @@ export async function triggerWebhook(
         return
     }
     const parsedEmail = await commonParseMail(parsedEmailContext);
-    const matchingWebhooks = filterWebhooks(webhookList, parsedEmail, address);
+    // Skip malformed settings already stored in KV (e.g. a missing or
+    // non-string body) so one bad Webhook cannot block the others.
+    const matchingWebhooks = filterWebhooks(webhookList, parsedEmail, address)
+        .filter(settings => {
+            if (typeof settings.body === 'string') return true;
+            console.error('Skipping webhook with invalid body', settings.url);
+            return false;
+        });
     if (matchingWebhooks.length === 0) return;
     const mailRow = storedMailId ? await c.env.DB.prepare(
         `SELECT id, address, created_at FROM raw_mails WHERE id = ? AND address = ?`

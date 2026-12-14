@@ -66,6 +66,8 @@ export const useGlobalState = createGlobalState(
         const settings = ref({
             fetched: false,
             enableMailProcessing: false,
+            enableCustomMailProcessing: false,
+            enableMailProcessingReadFromServer: false,
             send_balance: 0,
             address: '',
             auto_reply: {
@@ -96,6 +98,7 @@ export const useGlobalState = createGlobalState(
         const adminSendBoxTabAddress = ref("");
         const mailboxSplitSize = useStorage('mailboxSplitSize', 0.25);
         const mailListView = useStorage('mailListView', false);
+        const inboxShowTotal = useStorage('inboxShowTotal', false);
         const mailListPreviewLineClamp = useStorage('mailListPreviewLineClamp', 1);
         const useIframeShowMail = useStorage('useIframeShowMail', false);
         const preferShowTextMail = useStorage('preferShowTextMail', false);
@@ -178,6 +181,7 @@ export const useGlobalState = createGlobalState(
             adminSendBoxTabAddress,
             mailboxSplitSize,
             mailListView,
+            inboxShowTotal,
             mailListPreviewLineClamp,
             useIframeShowMail,
             preferShowTextMail,

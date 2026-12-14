@@ -21,12 +21,14 @@ Telegram retains its separate permanent internal binding tokens. Expiry is ignor
 This is a `python` example using the `requests` library to view emails.
 
 ```python
+import requests
+
 limit = 10
 offset = 0
 res = requests.get(
     f"https://<your-worker-address>/api/mails?limit={limit}&offset={offset}",
     headers={
-        "Authorization": f"Bearer {your-JWT-password}",
+        "Authorization": "Bearer <your-address-JWT>",
         # "x-custom-auth": "<your-website-password>", # If private site password is enabled
         "Content-Type": "application/json"
     }
@@ -35,16 +37,22 @@ res = requests.get(
 
 **Note**: `/api/mails` returns raw RFC822 data by design (for example `source`/`raw`), and it does not guarantee parsed fields such as `subject`, `text`, or `html`. Parse the raw source on the client side (for example with `mail-parser-wasm` or `postal-mime`) if you need readable message content.
 
+For polling, request `GET /api/mails?limit=20&offset=0&pagination=simple`. The response contains `results` and a boolean `hasMore`. This mode skips the total count and returns at most `limit` messages. Omit `pagination` to keep the existing `count` response.
+
+[Pagination in the web inbox](./mailbox#appearance-and-reading-layout)
+
 ## Summarize or translate an email
 
-Send the mailbox JWT and JSON `{ "subject": "...", "text": "..." }` to either endpoint below. The client supplies the subject and text; the Worker checks mail ownership without reading or parsing the original message. Check `enableMailProcessing: true` in `GET /api/settings` for availability.
+Send the mailbox JWT with either request below. Check `enableMailProcessing` in `GET /api/settings` for availability and `enableMailProcessingReadFromServer` for the source mode. By default send JSON `{ "subject": "...", "text": "..." }`; the Worker checks mail ownership without reading or parsing the original.
 
 - `POST /api/mails/:mail_id/summarize` returns `{ "text": "..." }`.
-- `POST /api/mails/:mail_id/translate` returns `{ "subject": "...", "text": "..." }`. Optionally pass `targetLanguage` (`zh`, `en`, `es`, `pt-BR`, `ja`, or `de`); otherwise it follows `x-lang`.
+- `POST /api/mails/:mail_id/translate` returns `{ "subject": "...", "text": "..." }`. Optionally pass `targetLanguage` (`zh`, `zh-Hant`, `en`, `es`, `pt-BR`, `ja`, `de`, `ar`, `fr`, `ru`, `it`); otherwise it follows `x-lang`.
 
-For HTML translation, send `html` instead of `text`. The response is `{ "subject": "...", "html": "..." }`. The Worker passes HTML to the model as a string without parsing it. The browser applies its usual email safety filters without comparing the layout or links with the original. Select **Show original** to switch back.
+For HTML translation in client mode, send `html` instead of `text`. When server reading is enabled, send `{}` for summaries or `{ "format": "html" }` for translation (use `"text"` to translate only the plain-text part). The Worker reads the stored email and ignores client-supplied subject and body. Read the returned `html` or `text` field: an HTML request falls back to `text` if the stored email has no HTML part. The browser applies its usual email safety filters without comparing the layout or links with the original. Select **Show original** to switch back.
 
 Results are not cached or persisted. See [site AI service setup](./ai-extract#mail-processing).
+
+Summaries and translations share an 8,192-token output limit. Browser requests and the Worker's requests to external models each have a 120-second timeout. The input limit is unchanged.
 
 ## Admin Mail API
 
@@ -316,3 +324,23 @@ print(response.json())
 **Note**: `/user_api/mails` also returns raw RFC822 content from storage; parse it in your client to extract `subject`, `text`, and `html`.
 
 **Note**: Keyword filtering has been removed from the backend API. If you need to filter emails by content, please use the frontend filter input in the UI, which filters the currently displayed page.
+
+## Get a Token with a Mailbox Address and Password
+
+With `ENABLE_ADDRESS_PASSWORD=true`, send `POST /api/address_login` to the Worker. You do not need an existing JWT for this request.
+
+```http
+POST /api/address_login
+Content-Type: application/json
+
+{
+  "email": "mailbox@example.com",
+  "password": "<lowercase hexadecimal SHA-256 hash of the mailbox password>"
+}
+```
+
+Use the full mailbox address as `email`. Hash the UTF-8 password once with SHA-256 and send the 64-character lowercase hexadecimal result as `password`, not the plaintext password or a hash of the hash. If global Turnstile is enabled, also send `cf_token` in the JSON body. If a private site password is configured, include the `x-custom-auth` header.
+
+A successful response contains `{ "jwt": "...", "address": "mailbox@example.com" }`. Send the returned `jwt` in the `Authorization: Bearer <jwt>` header on subsequent mailbox API requests, such as `GET /api/settings`. Protect the password hash and JWT as you would a password.
+
+With `ADDRESS_PASSWORD_LOGIN_ONLY=true`, the token is valid for 30 days from issuance, not 30 days of inactivity. Otherwise, password login returns a legacy credential without a fixed 30-day expiry.
